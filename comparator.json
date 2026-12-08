@@ -1,0 +1,1 @@
+{"challenge_module":"Challenge","definition_names":["Erdos1046Scope.lemniscate","Erdos1046Scope.closedLemniscate"],"permitted_axioms":["propext","Quot.sound","Classical.choice"],"solution_module":"Solution","theorem_names":["Erdos1046Scope.erdos_1046_variants_diameter"]}
