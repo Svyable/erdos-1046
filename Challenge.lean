@@ -1,3 +1,5 @@
+module
+
 /-
   Erdős 1046 — diameter variant scope scaffold (expansion scan, 2026-12-07; NOT a repo).
 
@@ -16,7 +18,7 @@
   on 2026-12-07). All theorems are sorry-marked TODOs. Nothing proved here.
 -/
 
-import Mathlib
+public import Mathlib
 
 open Polynomial Metric
 

@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+# DRAFT — Erdős 1046, diameter variant. Scaffold only (2026-12-07).
+# Solution.lean is sorry-marked TODOs; nothing here is Lean-checked yet.
+# Do NOT submit to Palomar until sorry_count is 0 and CI is green.
+# sorry_count counts the SOLUTION path only (7); Challenge.lean carries its
+# 2 sorry placeholders by design and is excluded, matching the 1168/291
+# convention. No submission or PR without Sven's tap.
+
+project:
+  name: "Erdős Problem 1046: diameter of a connected lemniscate is at least 2"
+  description: >-
+    Lean formalization of the diameter variant of Erdős problem 1046: if the
+    closed lemniscate {z : |f(z)| ≤ 1} of a monic polynomial f is connected,
+    its diameter is at least 2. The proof route is logarithmic capacity: the
+    closed lemniscate of a monic f of degree n ≥ 1 has capacity 1 (Ransford,
+    Thm 5.2.5) and Pólya gives cap(E) ≤ diam(E)/2. This is a formalization
+    of a known classical result, NOT a new theorem. The main and centroid
+    variants are already PROVED upstream in plby and are NOT duplicated here.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.CV", "math.MG"]
+  msc2020: ["30C10", "31A15"]
+
+sources:
+  - title: "Erdős Problem #1046"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "site maintainer"
+    id: "https://www.erdosproblems.com/1046"
+    type: "web page"
+    location: "https://www.erdosproblems.com/1046"
+    relationship: "background"
+    note: "Problem statement; the diameter variant is the unlinked sorry targeted here."
+    author_endorsement: "not-contacted"
+  - title: "Potential Theory in the Complex Plane"
+    authors: ["Thomas Ransford"]
+    id: "Ra95"
+    type: "book"
+    relationship: "formalizes"
+    note: "Thm 5.2.5: the closed lemniscate of a monic f of degree n ≥ 1 has logarithmic capacity 1."
+    author_endorsement: "n/a"
+  - title: "Über das Minimalproblem"
+    authors: ["George Pólya"]
+    id: "Po28"
+    type: "article"
+    relationship: "formalizes"
+    note: "cap(E) ≤ diam(E)/2 for compact E."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs"
+    relationship: "builds-on"
+    note: >-
+      plby/lean-proofs proves the main and centroid variants of 1046; those
+      are NOT duplicated here. The diameter variant is the unlinked sorry
+      and is the target.
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      Definitions and diameter statement copied verbatim from
+      FormalConjectures/ErdosProblems/1046.lean (fc commit 599cfdfc).
+
+status:
+  scope: >-
+    The diameter variant only. Proof architecture (see
+    research/CapacityGap.md): (1) elementary topology of the closed
+    lemniscate — provable with existing Mathlib; (2) logarithmic capacity,
+    cap = 1 for monic f; (3) Pólya: cap(E) ≤ ediam(E)/2; (4) assemble.
+    Steps (2)–(3) are the missing potential-theory development and the
+    blocker: logarithmic capacity is NOT in Mathlib. Connectedness is NOT
+    needed for the diameter bound. The connectedness characterization in
+    Challenge.lean is shared machinery for the 1046/1047/114 lemniscate
+    package (research/SharedLemniscatePackage.md).
+  sorry_count: 7
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Muse Spark"]
+      framework: "n/a"
+      tool_setup: "AI-assisted Lean development; Palomar-style scaffold."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Classical result (Erdős–Herzog–Piranian 1958 circle); no mathematical
+    priority claim. Standalone mechanical verification and human source
+    review must be completed before submission.
+
+fidelity:
+  divergences: >-
+    Same statement as fc erdos_1046.variants.diameter at fc commit
+    599cfdfc, with lemniscate / closedLemniscate copied from fc 1046.lean.
+    The Solution theorem is named erdos_1046_variants_diameter to match
+    Challenge (renamed from ..._diameter_proof by EDITS.md); the statement
+    is unchanged. Comparator compares the diameter theorem and the two
+    definitions.
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "No external review asserted. Draft only; no CI run yet."
+
+alignment:
+  namespace: "Erdos1046Scope"
+  statements:
+    - source: "Erdős–Herzog–Piranian [EHP58]; Formal Conjectures 1046, diameter variant"
+      lean: "Erdos1046Scope.erdos_1046_variants_diameter"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Target theorem; blocked on logarithmic capacity (not in Mathlib) and Pólya's inequality."
+    - source: "Erdős–Herzog–Piranian [EHP58]; problem page"
+      lean: "Erdos1046Scope.isConnected_lemniscate_iff_forall_deriv_root"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Connectedness characterization; shared machinery for the 1046/1047/114 lemniscate package, no Solution counterpart yet."
+
+acknowledgements: >-
+  Erdős, Herzog and Piranian for the mathematics; Thomas Ransford and
+  George Pólya for the capacity theory; plby for the proved main and
+  centroid variants; The Formal Conjectures Authors for the statement;
+  Mathlib.

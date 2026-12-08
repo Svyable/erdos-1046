@@ -1,3 +1,5 @@
+module
+
 /-
   Erdős 1046 — solution skeleton. Sorry-marked TODOs only; nothing ships
   uncertified. Proof architecture (see research/CapacityGap.md):
@@ -14,8 +16,8 @@
   lemniscate package (research/SharedLemniscatePackage.md).
 -/
 
-import Mathlib
-import Challenge
+public import Mathlib
+public import Challenge
 
 open Polynomial Metric
 
@@ -92,7 +94,7 @@ theorem diameter_ge_two_of_capacity (f : ℂ[X]) (hf : f.Monic) (hn : 1 ≤ f.na
 /-- Glue: the fc statement follows — degree 0 is the degenerate case f = 1,
     where the closed lemniscate is all of ℂ and ediam = ⊤; degree ≥ 1 is the
     capacity route above. -/
-theorem erdos_1046_variants_diameter_proof (f : ℂ[X]) (hf : f.Monic)
+theorem erdos_1046_variants_diameter (f : ℂ[X]) (hf : f.Monic)
     (_hconn : IsConnected (closedLemniscate f)) :
     2 ≤ Metric.ediam (closedLemniscate f) := by
   sorry
